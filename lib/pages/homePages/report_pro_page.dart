@@ -23,7 +23,7 @@ class _ReportProblemState extends State<ReportProblem> {
           children: [
             HeaderPage(
               icon_left: Icons.arrow_back,
-              icon_right: Icons.person_outline,
+              icon_right: Icons.person,
               title: '◉ Better Together',
               onIconLeftPressed: () {
                 Navigator.pop(context);

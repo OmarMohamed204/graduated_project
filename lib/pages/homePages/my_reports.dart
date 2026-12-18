@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:graduated_project/pages/headerForPages.dart';
 import 'package:graduated_project/pages/notifications.dart';
 import 'package:graduated_project/pages/profile.dart';
 
@@ -109,63 +110,23 @@ class _MyReportsState extends State<MyReports> {
           children: [
             // Header
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
-                    ),
-                    child: IconButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => Notifications(),
-                          ),
-                        );
-                      },
-                      icon: Icon(Icons.notifications_none),
-                      color: primaryColor,
-                      iconSize: 25,
-                    ),
-                  ),
-
-                  Text(
-                    '• Better Together',
-                    style: TextStyle(
-                      color: primaryColor,
-                      fontSize: 19,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
-                    ),
-                    child: IconButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => ProfilePage(),
-                          ),
-                        );
-                      },
-                      icon: Icon(Icons.person),
-                      color: primaryColor,
-                      iconSize: 25,
-                    ),
-                  ),
-                ],
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+              child: HeaderPage(
+                icon_left: Icons.notifications_none,
+                icon_right: Icons.person,
+                title: '◉ Better Together',
+                onIconLeftPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => Notifications()),
+                  );
+                },
+                onIconRightPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => ProfilePage()),
+                  );
+                },
               ),
             ),
 

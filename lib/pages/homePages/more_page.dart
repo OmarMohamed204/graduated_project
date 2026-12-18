@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:graduated_project/pages/headerForPages.dart';
+import 'package:graduated_project/pages/homePages/headerForMainPages.dart';
 import 'package:graduated_project/pages/homePages/my_reports.dart';
 import 'package:graduated_project/pages/notifications.dart';
 import 'package:graduated_project/pages/profile.dart';
@@ -37,58 +39,23 @@ class _MorePageState extends State<MorePage> {
 
             children: [
               // Header
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  CircleAvatar(
-                    backgroundColor: Colors.white,
-                    child: IconButton(
-                      onPressed: () {
-                        showMassage(context, 'Notifications');
+              HeaderPage(
+                icon_left: Icons.notifications_none,
+                icon_right: Icons.person,
+                title: '◉ Better Together',
+                onIconLeftPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => Notifications()),
+                  );
+                },
 
-                        // Navigator.push(
-                        //   context,
-                        //   MaterialPageRoute(
-                        //     builder: (context) => Notifications(),
-                        //   ),
-                        // );
-                      },
-                      icon: const Icon(
-                        Icons.notifications_none,
-                        color: primaryColor,
-                        size: 25,
-                      ),
-                    ),
-                  ),
-
-                  Text(
-                    '◉ Better Together',
-                    style: TextStyle(
-                      color: primaryColor,
-                      fontSize: 19,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-
-                  CircleAvatar(
-                    backgroundColor: Colors.white,
-                    child: IconButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => ProfilePage(),
-                          ),
-                        );
-                      },
-                      icon: const Icon(
-                        Icons.person_outlined,
-                        color: primaryColor,
-                        size: 25,
-                      ),
-                    ),
-                  ),
-                ],
+                onIconRightPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => ProfilePage()),
+                  );
+                },
               ),
 
               const SizedBox(height: 17),
@@ -110,9 +77,14 @@ class _MorePageState extends State<MorePage> {
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF7948E9), Color(0xFF5835A5)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
+                    colors: [
+                      Color(0xFF0B57B8),
+                      Color.fromARGB(255, 14, 187, 196),
+                      Color.fromARGB(255, 23, 203, 89),
+                    ],
+                    // stops: [0.0, 0.45, 1.0],
                   ),
 
                   borderRadius: BorderRadius.circular(27),

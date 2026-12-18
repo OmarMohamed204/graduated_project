@@ -17,7 +17,7 @@ class HeaderPage extends StatefulWidget {
     required this.icon_right,
     required this.title,
     required this.onIconLeftPressed,
-    this.onIconRightPressed,
+    required this.onIconRightPressed,
   });
 
   @override
@@ -28,46 +28,44 @@ class _HeaderPageState extends State<HeaderPage> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
-            ),
+          CircleAvatar(
+            backgroundColor: Colors.white,
             child: IconButton(
               onPressed: widget.onIconLeftPressed,
-              icon: Icon(widget.icon_left),
-              color: const Color.fromARGB(255, 33, 210, 39),
-              iconSize: 25,
+              icon: Icon(widget.icon_left, color: Color(0xFF164B7A), size: 25),
             ),
           ),
 
-          Text(
-            widget.title,
-            style: TextStyle(
-              color: const Color.fromARGB(255, 33, 210, 39),
-              fontSize: 19,
-              fontWeight: FontWeight.bold,
+          ShaderMask(
+            shaderCallback: (bounds) {
+              return const LinearGradient(
+                colors: [
+                  Color.fromARGB(255, 48, 59, 61),
+                  Color.fromARGB(255, 53, 175, 92),
+                ],
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+              ).createShader(bounds);
+            },
+            child: Text(
+              '◉ Better Together',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 19,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
 
-          Container(
-            width: 48,
-            height: 48,
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
-            ),
+          CircleAvatar(
+            backgroundColor: Colors.white,
             child: IconButton(
               onPressed: widget.onIconRightPressed,
-              icon: Icon(widget.icon_right),
-              color: const Color.fromARGB(255, 33, 210, 39),
-              iconSize: 25,
+              icon: Icon(widget.icon_right, color: Color(0xFF164B7A), size: 25),
             ),
           ),
         ],

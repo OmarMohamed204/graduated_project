@@ -20,8 +20,9 @@ class ReportDetailsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               HeaderPage(
+                
               icon_left: Icons.arrow_back,
-              icon_right: Icons.person_outline,
+              icon_right: Icons.person,
               title: '◉ Better Together',
               onIconLeftPressed: () {
                 Navigator.pop(context);
@@ -32,12 +33,19 @@ class ReportDetailsScreen extends StatelessWidget {
                   MaterialPageRoute(builder: (context) => ProfilePage()),
                 );
               },
-            ),
+            
+              ),
+
               const SizedBox(height: 20),
+
               const ReportInfoCard(),
+
               const SizedBox(height: 25),
+
               const BeforeAfterSection(),
+
               const SizedBox(height: 25),
+
               const ProgressTimeline(),
             ],
           ),
